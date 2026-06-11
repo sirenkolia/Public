@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>NutraLeads — Концепт 05: Alien Simulation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#18191B;color:#FFFFFF;width:1440px}
+  .page-header{width:1440px;padding:64px 80px 48px;border-bottom:1px solid #2A2B2E;display:flex;flex-direction:column;gap:12px}
+  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:#1E1F22;border:1px solid #2A2B2E;border-radius:100px;padding:6px 14px;width:fit-content}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:#00FF66}
+  .brand-badge-text{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#00FF66}
+  .page-title{font-size:48px;font-weight:600;color:#FFFFFF;line-height:1.1}
+  .page-title span{color:#00FF66}
+  .page-tagline{font-size:16px;color:#8A8B8F;line-height:1.6;max-width:680px}
+  .palette-bar{width:1440px;padding:24px 80px;background:#1E1F22;border-bottom:1px solid #2A2B2E;display:flex;align-items:center;gap:32px}
+  .palette-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .palette-item{display:flex;align-items:center;gap:10px}
+  .swatch{width:20px;height:20px;border-radius:50%}
+  .swatch-hex{font-size:12px;font-family:'Courier New',monospace;color:#8A8B8F}
+  .swatch-role{font-size:12px;color:#5A5B5F}
+  .palette-sep{width:1px;height:20px;background:#2A2B2E}
+  .main{padding:64px 80px;display:flex;flex-direction:column;gap:48px}
+  .section{display:flex;flex-direction:column;gap:20px}
+  .section-header{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #2A2B2E}
+  .section-dot{width:6px;height:6px;border-radius:50%;background:#00FF66}
+  .section-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#00cc55}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .meta-icon{font-size:20px;line-height:1}
+  .meta-title{font-size:14px;font-weight:600;color:#FFFFFF;line-height:1.4}
+  .meta-title em{font-style:normal;color:#00FF66}
+  .meta-body{font-size:13px;color:#8A8B8F;line-height:1.65}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .full{grid-column:1/-1}
+  .card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .card.green{border-color:rgba(0,255,102,0.25);background:rgba(0,255,102,0.04)}
+  .card.purple{border-color:rgba(90,0,191,0.35);background:rgba(90,0,191,0.06)}
+  .card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .card-label.green{color:#00cc55}
+  .card-label.purple{color:#a855f7}
+  .card-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+  .card-title{font-size:15px;font-weight:600;color:#FFFFFF;margin-bottom:2px}
+  .girls-note{background:#1E1F22;border-left:3px solid #00FF66;border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;color:#8A8B8F;font-style:italic;line-height:1.6}
+  .diff-block{background:rgba(0,255,102,0.04);border:1px solid rgba(0,255,102,0.15);border-radius:12px;padding:20px 24px}
+  .diff-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#00cc55;margin-bottom:12px}
+  .diff-item{font-size:13px;color:#C8C9CC;line-height:1.6;padding:4px 0;display:flex;gap:8px}
+  .diff-arrow{color:#00FF66;flex-shrink:0;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid #2A2B2E;color:#8A8B8F;background:#1E1F22}
+  .conf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .conf-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .conf-name{font-size:13px;font-weight:500;color:#FFFFFF;line-height:1.3}
+  .conf-city{font-size:11px;color:#5A5B5F}
+  .conf-badge{display:inline-block;margin-top:6px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;width:fit-content}
+  .conf-badge.green{background:rgba(0,255,102,0.12);color:#00cc55}
+  .conf-badge.purple{background:rgba(90,0,191,0.15);color:#a855f7}
+  .conf-badge.neutral{background:#252628;color:#8A8B8F;border:1px solid #2A2B2E}
+  .copy-block{background:rgba(0,255,102,0.04);border:1px solid rgba(0,255,102,0.18);border-radius:12px;padding:24px}
+  .copy-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#00cc55;margin-bottom:14px}
+  .copy-line{font-size:14px;color:#FFFFFF;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(0,255,102,0.08);display:flex;gap:10px}
+  .copy-line:last-child{border-bottom:none}
+  .copy-dash{color:#00FF66;flex-shrink:0}
+  .insta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .insta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+  .insta-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+  .insta-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="brand-badge"><div class="brand-dot"></div><span class="brand-badge-text">Концепт 05 · Alien Simulation · Расширенная версия</span></div>
+  <div class="page-title">You're an NPC<br>in the <span>Alien's game</span></div>
+  <div class="page-tagline">Смокинг на лыжном подъёмнике. Sims-даймонд над головой. Серьёзные переговоры в абсурдном месте. Вся аффилейт-индустрия — симуляция под управлением Alien. NutraLeads нарушает правила намеренно — и именно поэтому выигрывает.</div>
+</div>
+<div class="palette-bar">
+  <span class="palette-label">Палитра</span>
+  <div class="palette-item"><div class="swatch" style="background:#00FF66;"></div><span class="swatch-hex">#00FF66</span><span class="swatch-role">Sims diamond · доминирует</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#5A00BF;"></div><span class="swatch-hex">#5A00BF</span><span class="swatch-role">фон симуляции · экраны</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#18191B;border:1px solid #333;"></div><span class="swatch-hex">#18191B</span><span class="swatch-role">реальность · база</span></div>
+</div>
+<div class="main">
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Центральная метафора бренда</span></div>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-icon">🟢</div><div class="meta-title"><em>Зелёный Sims-даймонд</em> = ты в системе NutraLeads</div><div class="meta-body">UI-элемент, мем и signature бренда одновременно. Узнаётся без логотипа. Работает как стикер, как overlay в reels, как физический объект на стенде. Самовоспроизводящийся брендинг.</div></div>
+      <div class="meta-card"><div class="meta-icon">◎</div><div class="meta-title"><em>Абсурдная роскошь</em> = намеренное нарушение правил</div><div class="meta-body">Смокинг на лыжах — не ошибка стайлинга, это манифест. NutraLeads делает серьёзный бизнес там, где никто не ожидает. И именно поэтому выигрывает там, где другие не появляются.</div></div>
+      <div class="meta-card"><div class="meta-icon">⟡</div><div class="meta-title"><em>Геймплейные субтитры</em> = язык аудитории</div><div class="meta-body">"Loading: new partner", "Status: unlocked 🟢", "Achievement: $1M earned" — это не просто юмор, это язык, на котором говорит целевая аудитория аффилейт-индустрии.</div></div>
+      <div class="meta-card"><div class="meta-icon">▸</div><div class="meta-title"><em>Вирусный механизм</em> встроен в концепт</div><div class="meta-body">Даймонд над головой = мгновенно узнаваемо. Партнёры сами хотят сфотографироваться с ним и тегнуть NL. UGC без затрат на производство — концепт самовоспроизводится.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный язык</span></div>
+    <div class="g2">
+      <div class="card green"><div class="card-label green">Цвет и свет</div><div class="card-text">Зелёный #00FF66 — даймонд, всегда и везде. Фиолетовый #5A00BF — как "цвет симуляции": экраны, свечение, фон геймплейных карточек. Тёмный #18191B — реальность за симуляцией. Три цвета как три слоя: реальность / симуляция / маркер присутствия.</div></div>
+      <div class="card"><div class="card-label">Геймплейные элементы</div><div class="card-text">Субтитры поверх реального кадра: "Loading: new affiliate", "Status: top performer — unlocked 🟢", "Achievement earned". Шрифт как в игровом UI. Зелёный на тёмном фоне. Не мешает кадру — дополняет его смысл.</div></div>
+      <div class="card"><div class="card-label">Абсурд-роскошь</div><div class="card-text">Официальный образ в неожиданном месте — или наоборот. Серьёзные переговоры у автомата с едой. Ноутбук NL в бассейне. Это не стёб — это стиль. Напряжение между серьёзностью и абсурдом и есть визуальный юмор.</div></div>
+      <div class="card"><div class="card-label">Alien в кадре</div><div class="card-text">Alien = "главный разработчик симуляции". Его лицо появляется как загрузочный экран или как аватар в геймплейном субтитре. Не персонаж в реальном мире — он в системе, за интерфейсом.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Аффилейт-девочки — носители концепта</span></div>
+    <div class="girls-note">Именно здесь количество работает лучше всего: даймонд над одной головой — сильно, над пятью в одном кадре — вирусно. Любой состав только усиливает концепт.</div>
+    <div class="g3">
+      <div class="card"><div class="card-title">Одна</div><div class="card-text">Деловой образ + неожиданная деталь (кроссовки под пиджак, абсурдный аксессуар). Зелёный даймонд сверху. Серьёзное выражение лица в нелепом месте — напряжение абсурда и есть суть визуала.</div></div>
+      <div class="card"><div class="card-title">Двое и больше</div><div class="card-text">Оба в официальных образах — оба с даймондами. Читают что-то важное в лифте конфы. Обсуждают стратегию у стойки с кофе. Абсурдность ситуации = юмор без потери авторитета.</div></div>
+      <div class="card"><div class="card-title">Группа</div><div class="card-text">Вся команда NL с даймондами — серьёзные лица, неожиданная локация. Лучший вирусный формат: узнаётся без подписи, хочется репостить, партнёры сами хотят стать частью этой игры.</div></div>
+    </div>
+    <div class="diff-block">
+      <div class="diff-title">Что важно про состав</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Один человек — работает как hero, даймонд = личная подпись NL</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Двое — диалог персонажей симуляции, геймплейный субтитр усиливает абсурд</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Группа — максимальный вирусный потенциал, лучший формат для конфы</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> UGC: партнёры снимаются с даймондом сами — концепт самовоспроизводится</div>
+    </div>
+    <div class="tags"><span class="tag">Sims diamond</span><span class="tag">абсурд-роскошь</span><span class="tag">серьёзно в нелепом</span><span class="tag">геймплей субтитры</span><span class="tag">UGC механика</span><span class="tag">вирусный потенциал</span></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Instagram — визуальный концепт</span></div>
+    <div class="insta-grid">
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Hero-посты</div><div class="insta-text">Человек или группа с даймондом в неожиданной локации. Официальный образ × абсурдное место. Геймплейный субтитр поверх. Серьёзное выражение лица — ключевой элемент юмора.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Серия "Alien visits"</div><div class="insta-text">Один шаблон — даймонд + субтитр + город. Каждая конфа = новый эпизод симуляции. Накапливается как сериал, каждый пост ссылается на предыдущий эпизод.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#5A5B5F;">UGC-механика</div><div class="insta-text">Партнёры снимают себя с даймондом и тегают @nutraleads. Шаблон в stories: "наложи даймонд = войди в симуляцию". Бренд-контент без производственных затрат.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Сетка-правило</div><div class="insta-text">Даймонд присутствует в каждом посте серии — signature. Чередование: люди / геймплей-карточка / атмосфера. Зелёный и фиолетовый чередуются: реальность vs симуляция.</div></div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-title">Копирайт системы</div>
+      <div class="copy-line"><span class="copy-dash">—</span> You're a character in the alien's game.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Status: top affiliate — unlocked 🟢</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Serious business. Absurd places. Alien approved.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Loading [конфа]... Join the simulation.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Achievement unlocked: $1M with NutraLeads.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный концепт для конференций</span></div>
+    <div class="conf-grid">
+      <div class="conf-card"><div class="conf-name">AWE Budapest</div><div class="conf-city">Июль 2026</div><span class="conf-badge green">эпизод #1</span></div>
+      <div class="conf-card"><div class="conf-name">AWE Bangkok</div><div class="conf-city">Декабрь 2026</div><span class="conf-badge green">эпизод #2</span></div>
+      <div class="conf-card"><div class="conf-name">iGB Affiliate</div><div class="conf-city">Барселона</div><span class="conf-badge neutral">эпизод #3</span></div>
+      <div class="conf-card"><div class="conf-name">ICE London</div><div class="conf-city">Лондон</div><span class="conf-badge neutral">эпизод #4</span></div>
+      <div class="conf-card"><div class="conf-name">SIGMA</div><div class="conf-city">Европа</div><span class="conf-badge neutral">эпизод #5</span></div>
+      <div class="conf-card"><div class="conf-name">Conversion Conf</div><div class="conf-city">BCN · Варшава</div><span class="conf-badge neutral">эпизод #6</span></div>
+      <div class="conf-card"><div class="conf-name">GGate Summit</div><div class="conf-city">Тбилиси</div><span class="conf-badge purple">эпизод #7</span></div>
+      <div class="conf-card"><div class="conf-name">AffHub</div><div class="conf-city">Варшава</div><span class="conf-badge neutral">эпизод #8</span></div>
+    </div>
+    <div class="g2">
+      <div class="card green"><div class="card-label green">Стенд — константы</div><div class="card-text">Интерактивный экран: фото с даймондом — моментальная отправка на телефон или печать. Физический светящийся даймонд как декор стенда — большой, зелёный. Номер эпизода на стенде.</div></div>
+      <div class="card purple"><div class="card-label purple">Механика на каждой конфе</div><div class="card-text">Каждая конфа = новый эпизод сериала. Партнёры снимаются с даймондом и получают что-то от NL. UGC накапливается. К концу года — 8 эпизодов, полная серия симуляции Alien.</div></div>
+      <div class="card full green"><div class="card-label green">Серия "Episode [N]: [Город]"</div><div class="card-text">Единый шаблон: даймонд + геймплейный субтитр + локация. "Episode 1: Budapest. Loading..." → "Episode 2: Bangkok. Level up." → "Episode 8: Warsaw. Season finale." Каждый пост ссылается на предыдущий. К концу года — готовый контент-архив всей индустриальной активности NL как связный нарратив.</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

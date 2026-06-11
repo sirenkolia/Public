@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>NutraLeads — Концепт 02: Alien Couture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#18191B;color:#FFFFFF;width:1440px}
+  .page-header{width:1440px;padding:64px 80px 48px;border-bottom:1px solid #2A2B2E;display:flex;flex-direction:column;gap:12px}
+  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:#1E1F22;border:1px solid #2A2B2E;border-radius:100px;padding:6px 14px;width:fit-content}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:#a855f7}
+  .brand-badge-text{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#a855f7}
+  .page-title{font-size:48px;font-weight:600;color:#FFFFFF;line-height:1.1}
+  .page-title span{color:#5A00BF}
+  .page-tagline{font-size:16px;color:#8A8B8F;line-height:1.6;max-width:680px}
+  .palette-bar{width:1440px;padding:24px 80px;background:#1E1F22;border-bottom:1px solid #2A2B2E;display:flex;align-items:center;gap:32px}
+  .palette-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .palette-item{display:flex;align-items:center;gap:10px}
+  .swatch{width:20px;height:20px;border-radius:50%}
+  .swatch-hex{font-size:12px;font-family:'Courier New',monospace;color:#8A8B8F}
+  .swatch-role{font-size:12px;color:#5A5B5F}
+  .palette-sep{width:1px;height:20px;background:#2A2B2E}
+  .main{padding:64px 80px;display:flex;flex-direction:column;gap:48px}
+  .section{display:flex;flex-direction:column;gap:20px}
+  .section-header{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #2A2B2E}
+  .section-dot{width:6px;height:6px;border-radius:50%;background:#a855f7}
+  .section-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#a855f7}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .meta-icon{font-size:20px;line-height:1}
+  .meta-title{font-size:14px;font-weight:600;color:#FFFFFF;line-height:1.4}
+  .meta-title em{font-style:normal;color:#a855f7}
+  .meta-body{font-size:13px;color:#8A8B8F;line-height:1.65}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .full{grid-column:1/-1}
+  .card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .card.green{border-color:rgba(0,255,102,0.25);background:rgba(0,255,102,0.04)}
+  .card.purple{border-color:rgba(90,0,191,0.35);background:rgba(90,0,191,0.06)}
+  .card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .card-label.green{color:#00cc55}
+  .card-label.purple{color:#a855f7}
+  .card-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+  .card-title{font-size:15px;font-weight:600;color:#FFFFFF;margin-bottom:2px}
+  .girls-note{background:#1E1F22;border-left:3px solid #5A00BF;border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;color:#8A8B8F;font-style:italic;line-height:1.6}
+  .diff-block{background:rgba(90,0,191,0.05);border:1px solid rgba(90,0,191,0.2);border-radius:12px;padding:20px 24px}
+  .diff-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#a855f7;margin-bottom:12px}
+  .diff-item{font-size:13px;color:#C8C9CC;line-height:1.6;padding:4px 0;display:flex;gap:8px}
+  .diff-arrow{color:#5A00BF;flex-shrink:0;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid #2A2B2E;color:#8A8B8F;background:#1E1F22}
+  .conf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .conf-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .conf-name{font-size:13px;font-weight:500;color:#FFFFFF;line-height:1.3}
+  .conf-city{font-size:11px;color:#5A5B5F}
+  .conf-badge{display:inline-block;margin-top:6px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;width:fit-content}
+  .conf-badge.green{background:rgba(0,255,102,0.12);color:#00cc55}
+  .conf-badge.purple{background:rgba(90,0,191,0.15);color:#a855f7}
+  .conf-badge.neutral{background:#252628;color:#8A8B8F;border:1px solid #2A2B2E}
+  .copy-block{background:rgba(90,0,191,0.05);border:1px solid rgba(90,0,191,0.2);border-radius:12px;padding:24px}
+  .copy-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#a855f7;margin-bottom:14px}
+  .copy-line{font-size:14px;color:#FFFFFF;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(90,0,191,0.1);display:flex;gap:10px}
+  .copy-line:last-child{border-bottom:none}
+  .copy-dash{color:#5A00BF;flex-shrink:0}
+  .insta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .insta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+  .insta-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+  .insta-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="brand-badge"><div class="brand-dot"></div><span class="brand-badge-text">Концепт 02 · Lady Gaga Spice · Расширенная версия</span></div>
+  <div class="page-title">Alien Couture —<br><span>мода как манифест</span></div>
+  <div class="page-tagline">NutraLeads — аутсайдер, который стал центром индустрии. Провокация через образ: авангардный стайлинг, кастомный мерч с надписями как арт, нестандартные съёмки. Alien вшит в принт — не вывешен на баннере. Фиолетовый свет как физическое ощущение "мы не как все".</div>
+</div>
+<div class="palette-bar">
+  <span class="palette-label">Палитра</span>
+  <div class="palette-item"><div class="swatch" style="background:#5A00BF;"></div><span class="swatch-hex">#5A00BF</span><span class="swatch-role">доминирует · свет · глубина</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#18191B;border:1px solid #333;"></div><span class="swatch-hex">#18191B</span><span class="swatch-role">фон · база</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#00FF66;"></div><span class="swatch-hex">#00FF66</span><span class="swatch-role">знак бренда — только на мерче и тексте</span></div>
+</div>
+<div class="main">
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Центральная метафора бренда</span></div>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-icon">◎</div><div class="meta-title">Типичный нетворк выглядит типично. <em>NutraLeads — нет</em></div><div class="meta-body">Провокация — это не скандал, это отказ от корпоративного визуала. Мерч как арт-объект, стенд как инсталляция, образ как statement. Всё говорит: мы другие — без единого слова об этом.</div></div>
+      <div class="meta-card"><div class="meta-icon">⟡</div><div class="meta-title"><em>Alien вшит в принт</em> — не на баннере</div><div class="meta-body">Не "мы показываем логотип" — а "наш символ живёт в одежде, которую носят". Люди носят бренд, а не просто видят его. Мерч = главный носитель идентичности.</div></div>
+      <div class="meta-card"><div class="meta-icon">▸</div><div class="meta-title"><em>Фиолетовый свет</em> = особая зона</div><div class="meta-body">В каждой конфе стенд NL создаёт физическое ощущение другого пространства. Заходишь в зону NL — чувствуешь разницу. Не корпоративный цвет — атмосфера.</div></div>
+      <div class="meta-card"><div class="meta-icon">✦</div><div class="meta-title"><em>Мерч</em> = главный носитель, не стенд</div><div class="meta-body">Оверсайз футболка с текстом — это одежда, контент и реклама одновременно. Человек в мерче NL на конфе делает больше для узнаваемости, чем любой баннер.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный язык</span></div>
+    <div class="g2">
+      <div class="card purple"><div class="card-label purple">Цвет и свет</div><div class="card-text">Фиолетовый #5A00BF доминирует как боковое или нижнее освещение — не как фоновый цвет. Тёмный #18191B — база. Зелёный #00FF66 — только как знак бренда на тексте мерча или в логотипе. Никакого корпоративного синего, никаких светлых тонов.</div></div>
+      <div class="card"><div class="card-label">Кадрирование</div><div class="card-text">Кадрирование как мода-журнал: много воздуха, нестандартный угол. Текст поверх фото — арт-элемент, не подпись. Один человек в кадре — арт-объект. Группа — лукбук, не тимфото. Никаких улыбок "для камеры".</div></div>
+      <div class="card"><div class="card-label">Мерч как визуальный носитель</div><div class="card-text">Оверсайз футболка с текстом: "SCANNED ✓", "ALIEN APPROVED", координаты конфы. Flat-lay, unboxing, люди в мерче на конфе — три разных формата, один визуальный язык. Текст на мерче крупный, зелёный, читается с расстояния.</div></div>
+      <div class="card"><div class="card-label">Графика</div><div class="card-text">Оверсайз типографика. Текст как часть композиции кадра. Асимметрия. Геометрия вместо иллюстраций. Alien — в принте на мерче или как текстурный элемент стены стенда, не отдельным лого.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Аффилейт-девочки — носители концепта</span></div>
+    <div class="girls-note">Количество в кадре — любое. Один человек в правильном образе работает так же мощно, как группа. Главное — стайлинг, а не состав. Мерч масштабируется на любое число людей.</div>
+    <div class="g3">
+      <div class="card"><div class="card-title">Одна</div><div class="card-text">Statement piece: оверсайз мерч NL или авангардный образ с нестандартной деталью. Фиолетовый боковой свет. Позирование как для мода-съёмки — не для конфы. Взгляд в камеру или мимо — оба работают при правильном стайлинге.</div></div>
+      <div class="card"><div class="card-title">Двое и больше</div><div class="card-text">Разные образы — но единый мерч NL или единый акцент в деталях. Несимметричная композиция, разные уровни в кадре. Кто-то смотрит в камеру, кто-то нет — намеренно. Фиолетовый свет объединяет любое количество людей.</div></div>
+      <div class="card"><div class="card-title">Группа</div><div class="card-text">Команда NL в мерче как лукбук, не тимфото. Flat-lay альтернатива: вещи вместо людей — работает не хуже. Оба формата взаимозаменяемы и дают одинаковый визуальный результат.</div></div>
+    </div>
+    <div class="diff-block">
+      <div class="diff-title">Что важно про состав</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Одна — максимальная арт-сила, фокус на образе и стайлинге</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Двое — контраст образов при едином мерч-акценте, намеренная асимметрия</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Группа — лукбук-формат, мерч как связующий элемент любого состава</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Flat-lay мерча = равнозначная замена кадру с людьми в любом формате</div>
+    </div>
+    <div class="tags"><span class="tag">авангардный стайлинг</span><span class="tag">кастомный мерч</span><span class="tag">фиолетовый свет</span><span class="tag">fashion editorial</span><span class="tag">не промо</span><span class="tag">лукбук-формат</span></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Instagram — визуальный концепт</span></div>
+    <div class="insta-grid">
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Hero-посты</div><div class="insta-text">Один арт-образ, фиолетовый свет, много воздуха в кадре. Кадрирование с запасом сверху. Текст поверх как часть визуала — крупно, асимметрично. Минимум объяснений в подписи.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Мерч-контент</div><div class="insta-text">Flat-lay на тёмном фоне. Unboxing в stories. Люди в мерче на конфе — движение, не постановка. Три формата — один визуальный язык. Зелёный текст мерча единственный яркий элемент в тёмном кадре.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#5A5B5F;">Кадры инсталляции</div><div class="insta-text">Стенд как арт-пространство, а не выставочный стенд. Детали крупно: свет, текстуры, один элемент. Не "фото с конфы" — фото места. Люди как часть инсталляции, не наоборот.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Сетка-правило</div><div class="insta-text">Чередование тона: тёмно-фиолетовый / тёмно-чёрный. Зелёный — только на тексте мерча как единственный яркий акцент. Ни одного светлого кадра. Лента читается как мода-каталог.</div></div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-title">Копирайт системы</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Scanned for: highest payouts ✓</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Not your typical affiliate network.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Alien approved. Are you weird enough?</div>
+      <div class="copy-line"><span class="copy-dash">—</span> We don't fit the industry. The industry fits us.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Wear it. Mean it. NutraLeads.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный концепт для конференций</span></div>
+    <div class="conf-grid">
+      <div class="conf-card"><div class="conf-name">AWE Budapest</div><div class="conf-city">Июль 2026</div><span class="conf-badge purple">лёгкий мерч · лето</span></div>
+      <div class="conf-card"><div class="conf-name">AWE Bangkok</div><div class="conf-city">Декабрь 2026</div><span class="conf-badge purple">азиатский акцент</span></div>
+      <div class="conf-card"><div class="conf-name">iGB Affiliate</div><div class="conf-city">Барселона</div><span class="conf-badge neutral">инсталляция стенд</span></div>
+      <div class="conf-card"><div class="conf-name">ICE London</div><div class="conf-city">Лондон</div><span class="conf-badge neutral">строже · монохром</span></div>
+      <div class="conf-card"><div class="conf-name">SIGMA</div><div class="conf-city">Европа</div><span class="conf-badge neutral">инсталляция стенд</span></div>
+      <div class="conf-card"><div class="conf-name">Conversion Conf</div><div class="conf-city">BCN · Варшава</div><span class="conf-badge neutral">мерч-кадры</span></div>
+      <div class="conf-card"><div class="conf-name">GGate Summit</div><div class="conf-city">Тбилиси</div><span class="conf-badge purple">макс. фиолетовый</span></div>
+      <div class="conf-card"><div class="conf-name">AffHub</div><div class="conf-city">Варшава</div><span class="conf-badge neutral">мерч-кадры</span></div>
+    </div>
+    <div class="g2">
+      <div class="card purple"><div class="card-label purple">Стенд — константы</div><div class="card-text">Минималистичная инсталляция — один лаконичный арт-элемент: Alien как скульптурный объект или текстура на стене. Фиолетовая подсветка — обязательно. Никакого корпоративного дизайна, никаких pull-up баннеров с улыбками.</div></div>
+      <div class="card"><div class="card-label">Адаптация по городу</div><div class="card-text">Бангкок: азиатский акцент в мерче — кириллица или иероглифы как арт на принте. Тбилиси: максимум фиолетового, мистическая атмосфера. Лондон: строже, монохромнее. Принцип один — атмосфера адаптируется под город.</div></div>
+      <div class="card full purple"><div class="card-label purple">Серия "Alien Couture visits [город]"</div><div class="card-text">Мерч путешествует вместе с брендом. Каждая конфа = новая локация для одного и того же визуального кода. Flat-lay мерча на фоне города, команда в образах на площадке конфы. Накапливается как fashion-серия с географией индустрии.</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

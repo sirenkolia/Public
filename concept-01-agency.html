@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>NutraLeads — Концепт 01: Alien's Agency</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #18191B;
+    color: #FFFFFF;
+    width: 1440px;
+  }
+
+  /* ── PAGE HEADER ── */
+  .page-header {
+    width: 1440px;
+    padding: 64px 80px 48px;
+    border-bottom: 1px solid #2A2B2E;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1E1F22;
+    border: 1px solid #2A2B2E;
+    border-radius: 100px;
+    padding: 6px 14px;
+    width: fit-content;
+  }
+  .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: #00FF66; }
+  .brand-badge-text { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #00FF66; }
+  .page-title { font-size: 48px; font-weight: 600; color: #FFFFFF; line-height: 1.1; }
+  .page-title span { color: #00FF66; }
+  .page-tagline { font-size: 16px; color: #8A8B8F; line-height: 1.6; max-width: 680px; }
+
+  /* ── PALETTE BAR ── */
+  .palette-bar {
+    width: 1440px;
+    padding: 24px 80px;
+    background: #1E1F22;
+    border-bottom: 1px solid #2A2B2E;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .palette-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5B5F; }
+  .palette-item { display: flex; align-items: center; gap: 10px; }
+  .swatch { width: 20px; height: 20px; border-radius: 50%; }
+  .swatch-hex { font-size: 12px; font-family: 'Courier New', monospace; color: #8A8B8F; }
+  .swatch-role { font-size: 12px; color: #5A5B5F; }
+  .palette-sep { width: 1px; height: 20px; background: #2A2B2E; }
+
+  /* ── MAIN GRID ── */
+  .main { padding: 64px 80px; display: flex; flex-direction: column; gap: 48px; }
+
+  /* ── SECTION ── */
+  .section { display: flex; flex-direction: column; gap: 20px; }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #2A2B2E;
+  }
+  .section-dot { width: 6px; height: 6px; border-radius: 50%; background: #00FF66; }
+  .section-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #00FF66; }
+
+  /* ── METAPHOR CARDS ── */
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .meta-card {
+    background: #1E1F22;
+    border: 1px solid #2A2B2E;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .meta-icon { font-size: 20px; line-height: 1; }
+  .meta-title { font-size: 14px; font-weight: 600; color: #FFFFFF; line-height: 1.4; }
+  .meta-title em { font-style: normal; color: #00FF66; }
+  .meta-body { font-size: 13px; color: #8A8B8F; line-height: 1.65; }
+
+  /* ── 2-COL GRID ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+  .full { grid-column: 1 / -1; }
+
+  .card {
+    background: #1E1F22;
+    border: 1px solid #2A2B2E;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card.green { border-color: rgba(0,255,102,0.25); background: rgba(0,255,102,0.04); }
+  .card.purple { border-color: rgba(90,0,191,0.35); background: rgba(90,0,191,0.06); }
+  .card-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #5A5B5F; }
+  .card-label.green { color: #00cc55; }
+  .card-label.purple { color: #a855f7; }
+  .card-text { font-size: 13px; color: #C8C9CC; line-height: 1.65; }
+  .card-title { font-size: 15px; font-weight: 600; color: #FFFFFF; margin-bottom: 2px; }
+
+  /* ── GIRLS NOTE ── */
+  .girls-note {
+    background: #1E1F22;
+    border-left: 3px solid #00FF66;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #8A8B8F;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── DIFF BLOCK ── */
+  .diff-block {
+    background: rgba(0,255,102,0.04);
+    border: 1px solid rgba(0,255,102,0.15);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .diff-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #00cc55; margin-bottom: 12px; }
+  .diff-item { font-size: 13px; color: #C8C9CC; line-height: 1.6; padding: 4px 0; display: flex; gap: 8px; }
+  .diff-arrow { color: #00FF66; flex-shrink: 0; font-weight: 600; }
+
+  /* ── TAGS ── */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid #2A2B2E;
+    color: #8A8B8F;
+    background: #1E1F22;
+  }
+
+  /* ── CONF GRID ── */
+  .conf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .conf-card {
+    background: #1E1F22;
+    border: 1px solid #2A2B2E;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .conf-name { font-size: 13px; font-weight: 500; color: #FFFFFF; line-height: 1.3; }
+  .conf-city { font-size: 11px; color: #5A5B5F; }
+  .conf-badge {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 100px;
+    width: fit-content;
+  }
+  .conf-badge.green { background: rgba(0,255,102,0.12); color: #00cc55; }
+  .conf-badge.purple { background: rgba(90,0,191,0.15); color: #a855f7; }
+  .conf-badge.neutral { background: #252628; color: #8A8B8F; border: 1px solid #2A2B2E; }
+
+  /* ── COPY BLOCK ── */
+  .copy-block {
+    background: rgba(0,255,102,0.04);
+    border: 1px solid rgba(0,255,102,0.18);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .copy-title { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #00cc55; margin-bottom: 14px; }
+  .copy-line {
+    font-size: 14px;
+    color: #FFFFFF;
+    line-height: 1.7;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(0,255,102,0.08);
+    display: flex;
+    gap: 10px;
+  }
+  .copy-line:last-child { border-bottom: none; }
+  .copy-dash { color: #00FF66; flex-shrink: 0; }
+
+  /* ── INSTAGRAM GRID ── */
+  .insta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .insta-card {
+    background: #1E1F22;
+    border: 1px solid #2A2B2E;
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .insta-label { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+  .insta-text { font-size: 13px; color: #C8C9CC; line-height: 1.65; }
+
+  /* ── DIVIDER ── */
+  .divider { width: 100%; height: 1px; background: #2A2B2E; }
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="brand-badge">
+    <div class="brand-dot"></div>
+    <span class="brand-badge-text">Концепт 01 · Charlie's Angels · Расширенная версия</span>
+  </div>
+  <div class="page-title">Alien's Agency —<br><span>deployed at every conference</span></div>
+  <div class="page-tagline">Alien — командир. Все вокруг него — агенты на Земле. Одна девушка или десять — они все часть одной операции. Конфа = брифинг. Стенд = штаб. Оффер = миссия. Визуальный язык путешествует из города в город как сам бренд.</div>
+</div>
+
+<!-- PALETTE -->
+<div class="palette-bar">
+  <span class="palette-label">Палитра</span>
+  <div class="palette-item">
+    <div class="swatch" style="background:#00FF66;"></div>
+    <span class="swatch-hex">#00FF66</span>
+    <span class="swatch-role">neon · доминирует</span>
+  </div>
+  <div class="palette-sep"></div>
+  <div class="palette-item">
+    <div class="swatch" style="background:#18191B; border:1px solid #333;"></div>
+    <span class="swatch-hex">#18191B</span>
+    <span class="swatch-role">фон · база</span>
+  </div>
+  <div class="palette-sep"></div>
+  <div class="palette-item">
+    <div class="swatch" style="background:#5A00BF;"></div>
+    <span class="swatch-hex">#5A00BF</span>
+    <span class="swatch-role">вспышка · раз в 6 постов</span>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- METAPHOR -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Центральная метафора бренда</span>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-card">
+        <div class="meta-icon">◎</div>
+        <div class="meta-title"><em>Alien = командир</em> секретного агентства</div>
+        <div class="meta-body">Он не выходит на сцену — он управляет. Команда, аффилейты, партнёры — его агенты, завербованные в индустрии. Alien никогда не центр кадра — он контекст и сила за кадром.</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-icon">⟡</div>
+        <div class="meta-title"><em>Оффер = миссия.</em> Не продажа — вербовка</div>
+        <div class="meta-body">Не "подпишись на оффер" — а "получи задание". Меняет тональность: от продажи к вербовке. Аффилейт не клиент — он агент с задачей и конкретным результатом.</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-icon">▸</div>
+        <div class="meta-title"><em>Конфа = брифинг,</em> стенд = штаб</div>
+        <div class="meta-body">Каждое появление NutraLeads на мероприятии — "операция запущена". Работает как визуал, как копирайт и как сценарий поведения команды на площадке.</div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-icon">✦</div>
+        <div class="meta-title"><em>Зелёный neon</em> = сигнал активной операции</div>
+        <div class="meta-body">Не декоративный цвет — функциональный. Как свет на пульте управления. Там, где зелёный — там активная зона, живой процесс, работающая система.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISUAL LANGUAGE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Визуальный язык</span>
+    </div>
+    <div class="g2">
+      <div class="card green">
+        <div class="card-label green">Цвет и свет</div>
+        <div class="card-text">Тёмный фон #18191B — всегда. Зелёный neon #00FF66 снизу, сзади или как единственный источник света в кадре. Фиолетовый #5A00BF — редкая вспышка раз в 6 постов. Никакого дневного света в постановочных кадрах.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Кадрирование</div>
+        <div class="card-text">Съёмка снизу вверх — придаёт масштаб и власть фигуре. Люди в движении, не позируют. Взгляд мимо камеры или прямо — никогда "в объектив с улыбкой". Асимметричная композиция при нескольких людях.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Графика и типографика</div>
+        <div class="card-text">Геометрический sans-serif. Координаты конфы вместо геотега. Таймер "mission active". Статус "операция запущена". Цифры как военные координаты, не как маркетинговая инфографика.</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Alien в кадре</div>
+        <div class="card-text">Лаконичная подпись или watermark — не hero. На экране стенда за людьми как "большой брат". Никогда не перекрывает людей — он фон и контекст. Его присутствие подразумевается, не демонстрируется.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIRLS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Аффилейт-девочки — носители концепта</span>
+    </div>
+    <div class="girls-note">Количество не фиксировано — одна, двое, пятеро. Образ масштабируется на любой состав. Ключевое — единый дресс-код и атмосфера готовности, а не сколько людей в кадре.</div>
+    <div class="g3">
+      <div class="card">
+        <div class="card-title">Одна в кадре</div>
+        <div class="card-text">Агентка на фоне тёмного стенда или в тёмном пространстве конфы. Зелёный neon за спиной или снизу. Взгляд мимо камеры — "видит цель". Чёрный образ, один зелёный акцент: лайнер, серьга, лента бейджа. Съёмка снизу вверх.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Двое и больше</div>
+        <div class="card-text">Не смотрят в одну сторону — разные направления взглядов. Асимметричная композиция. Alien на экране между ними или за ними. Движение, не статика. Ощущение, что операция уже идёт.</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Группа на конфе</div>
+        <div class="card-text">Команда NL в едином чёрном + зелёный элемент у каждой. Групповое фото — не улыбки, а готовность. Кадр снизу вверх. Стенд за спиной как штаб. Все смотрят в разные точки — как разведчики перед заданием.</div>
+      </div>
+    </div>
+    <div class="diff-block">
+      <div class="diff-title">Что важно про состав</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Одна — hero-кадр агентки, максимальная сила образа, личная миссия</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Двое — двойная операция, разные взгляды, асимметрия обязательна</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Группа — командный брифинг, единый код, Alien за спиной на экране</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Любой состав = одна атмосфера, разный масштаб операции</div>
+    </div>
+    <div class="tags">
+      <span class="tag">чёрный монохром</span>
+      <span class="tag">зелёный акцент у каждой</span>
+      <span class="tag">взгляд не в камеру</span>
+      <span class="tag">движение</span>
+      <span class="tag">единый дресс-код</span>
+      <span class="tag">съёмка снизу вверх</span>
+    </div>
+  </div>
+
+  <!-- INSTAGRAM -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Instagram — визуальный концепт</span>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-card">
+        <div class="insta-label" style="color:#00cc55;">Hero-посты</div>
+        <div class="insta-text">Тёмный кадр, зелёный neon, движение. Один человек или группа без улыбок. Минимальный текст поверх: координаты конфы или одна фраза. Кадр говорит сам без развёрнутой подписи.</div>
+      </div>
+      <div class="insta-card">
+        <div class="insta-label" style="color:#a855f7;">Карточки-миссии</div>
+        <div class="insta-text">Оффер оформлен как "секретный файл": гео, ставка, статус "active". Alien-подпись внизу. Зелёный на чёрном. Контент для сохранения и распространения по аффилейт-каналам.</div>
+      </div>
+      <div class="insta-card">
+        <div class="insta-label" style="color:#5A5B5F;">BTS-контент</div>
+        <div class="insta-text">Стенд собирается, команда на брифинге до открытия, переговоры у стенда. Съёмка в движении без постановки. Геотег = "координаты операции [город]". Атмосфера деловитости без пафоса.</div>
+      </div>
+      <div class="insta-card">
+        <div class="insta-label" style="color:#00cc55;">Сетка-правило</div>
+        <div class="insta-text">Чередование: люди / данные / атмосфера. Зелёный — единственный цвет во всей ленте. Фиолетовый — раз в 6 постов. Ни одного светлого кадра. Лента читается как оперативная сводка.</div>
+      </div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-title">Копирайт системы</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Briefed by alien. Deployed at [город].</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Your mission: highest ROI in the galaxy.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> The agency doesn't advertise. It recruits.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Operation [конфа]: active. Find us at booth [N].</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Mission accepted. $20M and counting.</div>
+    </div>
+  </div>
+
+  <!-- CONFERENCES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-dot"></div>
+      <span class="section-title">Визуальный концепт для конференций</span>
+    </div>
+    <div class="conf-grid">
+      <div class="conf-card">
+        <div class="conf-name">AWE Budapest</div>
+        <div class="conf-city">Июль 2026</div>
+        <span class="conf-badge green">операция #1</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">AWE Bangkok</div>
+        <div class="conf-city">Декабрь 2026</div>
+        <span class="conf-badge green">операция #2</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">iGB Affiliate</div>
+        <div class="conf-city">Барселона</div>
+        <span class="conf-badge neutral">штаб-стенд</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">ICE London</div>
+        <div class="conf-city">Лондон</div>
+        <span class="conf-badge neutral">штаб-стенд</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">SIGMA</div>
+        <div class="conf-city">Европа</div>
+        <span class="conf-badge neutral">штаб-стенд</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">Conversion Conf</div>
+        <div class="conf-city">BCN · Варшава</div>
+        <span class="conf-badge neutral">штаб-стенд</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">GGate Summit</div>
+        <div class="conf-city">Тбилиси</div>
+        <span class="conf-badge purple">ночная операция</span>
+      </div>
+      <div class="conf-card">
+        <div class="conf-name">AffHub</div>
+        <div class="conf-city">Варшава</div>
+        <span class="conf-badge neutral">штаб-стенд</span>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card green">
+        <div class="card-label green">Стенд — константы</div>
+        <div class="card-text">Тёмный фон #18191B. Зелёные прожекторы снизу или направленные. Экран: анимация "mission active" или живой счётчик показателей. Alien крупно без объяснений. Одна цифра — текущий топ-показатель NL.</div>
+      </div>
+      <div class="card purple">
+        <div class="card-label purple">Адаптация по городу</div>
+        <div class="card-text">Каждая конфа = операция с номером и названием. Тбилиси: больше фиолетового — ночная операция. Бангкок: второй запуск, финальные цифры года. Шаблон один — координаты меняются.</div>
+      </div>
+      <div class="card full green">
+        <div class="card-label green">Серия "Operation [город]"</div>
+        <div class="card-text">Единый визуальный шаблон путешествует из конфы в конфу. "Operation Budapest: active." → "Operation Bangkok: level 2." Каждый пост ссылается на предыдущий. К концу года — полный оперативный архив присутствия NL в индустрии.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

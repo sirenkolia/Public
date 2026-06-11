@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>NutraLeads — Концепт 03: K-Beauty Alien</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#18191B;color:#FFFFFF;width:1440px}
+  .page-header{width:1440px;padding:64px 80px 48px;border-bottom:1px solid #2A2B2E;display:flex;flex-direction:column;gap:12px}
+  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:#1E1F22;border:1px solid #2A2B2E;border-radius:100px;padding:6px 14px;width:fit-content}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:#00FF66}
+  .brand-badge-text{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#00FF66}
+  .page-title{font-size:48px;font-weight:600;color:#FFFFFF;line-height:1.1}
+  .page-title span{color:#00FF66}
+  .page-tagline{font-size:16px;color:#8A8B8F;line-height:1.6;max-width:680px}
+  .palette-bar{width:1440px;padding:24px 80px;background:#1E1F22;border-bottom:1px solid #2A2B2E;display:flex;align-items:center;gap:32px}
+  .palette-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .palette-item{display:flex;align-items:center;gap:10px}
+  .swatch{width:20px;height:20px;border-radius:50%}
+  .swatch-hex{font-size:12px;font-family:'Courier New',monospace;color:#8A8B8F}
+  .swatch-role{font-size:12px;color:#5A5B5F}
+  .palette-sep{width:1px;height:20px;background:#2A2B2E}
+  .main{padding:64px 80px;display:flex;flex-direction:column;gap:48px}
+  .section{display:flex;flex-direction:column;gap:20px}
+  .section-header{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #2A2B2E}
+  .section-dot{width:6px;height:6px;border-radius:50%;background:#00FF66}
+  .section-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#00cc55}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .meta-icon{font-size:20px;line-height:1}
+  .meta-title{font-size:14px;font-weight:600;color:#FFFFFF;line-height:1.4}
+  .meta-title em{font-style:normal;color:#00FF66}
+  .meta-body{font-size:13px;color:#8A8B8F;line-height:1.65}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .full{grid-column:1/-1}
+  .card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .card.green{border-color:rgba(0,255,102,0.25);background:rgba(0,255,102,0.04)}
+  .card.purple{border-color:rgba(90,0,191,0.35);background:rgba(90,0,191,0.06)}
+  .card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .card-label.green{color:#00cc55}
+  .card-label.purple{color:#a855f7}
+  .card-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+  .card-title{font-size:15px;font-weight:600;color:#FFFFFF;margin-bottom:2px}
+  .girls-note{background:#1E1F22;border-left:3px solid #00FF66;border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;color:#8A8B8F;font-style:italic;line-height:1.6}
+  .diff-block{background:rgba(0,255,102,0.04);border:1px solid rgba(0,255,102,0.15);border-radius:12px;padding:20px 24px}
+  .diff-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#00cc55;margin-bottom:12px}
+  .diff-item{font-size:13px;color:#C8C9CC;line-height:1.6;padding:4px 0;display:flex;gap:8px}
+  .diff-arrow{color:#00FF66;flex-shrink:0;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid #2A2B2E;color:#8A8B8F;background:#1E1F22}
+  .conf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .conf-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .conf-name{font-size:13px;font-weight:500;color:#FFFFFF;line-height:1.3}
+  .conf-city{font-size:11px;color:#5A5B5F}
+  .conf-badge{display:inline-block;margin-top:6px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;width:fit-content}
+  .conf-badge.green{background:rgba(0,255,102,0.12);color:#00cc55}
+  .conf-badge.purple{background:rgba(90,0,191,0.15);color:#a855f7}
+  .conf-badge.neutral{background:#252628;color:#8A8B8F;border:1px solid #2A2B2E}
+  .copy-block{background:rgba(0,255,102,0.04);border:1px solid rgba(0,255,102,0.18);border-radius:12px;padding:24px}
+  .copy-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#00cc55;margin-bottom:14px}
+  .copy-line{font-size:14px;color:#FFFFFF;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(0,255,102,0.08);display:flex;gap:10px}
+  .copy-line:last-child{border-bottom:none}
+  .copy-dash{color:#00FF66;flex-shrink:0}
+  .insta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .insta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+  .insta-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+  .insta-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="brand-badge"><div class="brand-dot"></div><span class="brand-badge-text">Концепт 03 · K-Beauty Alien · Расширенная версия</span></div>
+  <div class="page-title">Same Eyes —<br><span>разрез, который видит всё</span></div>
+  <div class="page-tagline">Разрез глаз инопланетянина — не случайность маскота, а суперзрение. K-beauty эстетика + нутра-чистота продукта — единая метафора. NutraLeads видит трафик, гео и конверсии раньше всего рынка. Визуальный язык: точность, тишина, взгляд.</div>
+</div>
+<div class="palette-bar">
+  <span class="palette-label">Палитра</span>
+  <div class="palette-item"><div class="swatch" style="background:#00FF66;"></div><span class="swatch-hex">#00FF66</span><span class="swatch-role">лайнер · данные · акцент</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#18191B;border:1px solid #333;"></div><span class="swatch-hex">#18191B</span><span class="swatch-role">фон · тишина · база</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#5A00BF;"></div><span class="swatch-hex">#5A00BF</span><span class="swatch-role">тень · глубина · мистика</span></div>
+</div>
+<div class="main">
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Центральная метафора бренда</span></div>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-icon">👁</div><div class="meta-title"><em>Разрез глаз Alien</em> = миндалевидный взгляд</div><div class="meta-body">Маскот и K-beauty образ смотрят одинаково — спокойно, точно, насквозь. Это не случайное совпадение формы, это визуальная идентичность бренда. Same eyes — это про суперзрение, не про внешность.</div></div>
+      <div class="meta-card"><div class="meta-icon">◎</div><div class="meta-title"><em>Взгляд</em> = суперзрение аналитики</div><div class="meta-body">NutraLeads видит гео, конверсии и трафик раньше всего рынка. "Same eyes" — это позиционирование, не комплимент внешности. Смотреть = знать больше.</div></div>
+      <div class="meta-card"><div class="meta-icon">⟡</div><div class="meta-title"><em>Glass skin</em> = чистота продукта</div><div class="meta-body">Нутра-оффер без мусора: точный, эффективный, одобрённый с первого раза. K-beauty минимализм и 65% approval rate — одна и та же логика. Чистота как качество.</div></div>
+      <div class="meta-card"><div class="meta-icon">▸</div><div class="meta-title">Alien как <em>"система видения"</em></div><div class="meta-body">Маскот — не персонаж, а символ. Во всех материалах: взгляд сквозь, данные сквозь, карта мира сквозь — Alien видит то, что другие не замечают.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный язык</span></div>
+    <div class="g2">
+      <div class="card green"><div class="card-label green">Цвет и свет</div><div class="card-text">Зелёный #00FF66 — лайнер, детали образа, подсветка данных. Тёмный фон #18191B — всегда. Фиолетовый #5A00BF — боковой свет как глубина, не как основной. Нефритовый оттенок допустим в украшениях и деталях декора.</div></div>
+      <div class="card"><div class="card-label">Кадрирование</div><div class="card-text">Много воздуха, минимум элементов в кадре. Крупные планы: глаза, детали, руки. Тишина как атмосфера — не экшн, не движение. Взгляд в камеру или мимо — оба работают при правильном выражении лица.</div></div>
+      <div class="card"><div class="card-label">Переход-образ</div><div class="card-text">Ключевой визуальный приём: взгляд человека → взгляд Alien. Близкие углы разреза глаз. Работает как reels, как stories, как статичный диптих — в любом формате.</div></div>
+      <div class="card"><div class="card-label">Данные как визуал</div><div class="card-text">Инфографика как "сканирование": линии, точки, карта 20+ гео. Цифры появляются как результат взгляда — не сами по себе. Alien-подпись внизу каждой карточки. Зелёный шрифт на чёрном.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Аффилейт-девочки — носители концепта</span></div>
+    <div class="girls-note">Количество не фиксировано. Один крупный план взгляда работает так же мощно, как группа из пяти. Главное — образ и взгляд, а не состав кадра.</div>
+    <div class="g3">
+      <div class="card"><div class="card-title">Образ A — строгий</div><div class="card-text">Чёрный монохром, зелёный лайнер, нефритовые украшения. Glass skin. Взгляд прямо в камеру — неподвижно. Работает в студийной съёмке, на стенде, в любом составе от одной до группы.</div></div>
+      <div class="card"><div class="card-title">Образ B — деловой</div><div class="card-text">Пиджак + зелёный акцент в деталях. Съёмка за ноутбуком или в движении. Взгляд со значением, не напоказ. Одна, двое, группа — образ адаптируется под любой состав без потери кода.</div></div>
+      <div class="card"><div class="card-title">Образ C — арт</div><div class="card-text">Фиолетовый боковой свет, крупный план. Минимум кадра — максимум взгляда. Hero-формат: обложка серии или standalone пост. Одна в кадре — самый сильный вариант этого образа.</div></div>
+    </div>
+    <div class="diff-block">
+      <div class="diff-title">Что важно про состав</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Одна — hero-кадр, крупный план, максимальная сила взгляда</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Двое — диптих взглядов, переход от человека к Alien как визуальный приём</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Группа — команда NL: единый образ A или B, акцент на взгляд, не улыбку</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Любой состав = тот же визуальный код, разный масштаб истории</div>
+    </div>
+    <div class="tags"><span class="tag">glass skin</span><span class="tag">зелёный лайнер</span><span class="tag">нефрит</span><span class="tag">calm but deadly</span><span class="tag">крупный план</span><span class="tag">взгляд = суперсила</span></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Instagram — визуальный концепт</span></div>
+    <div class="insta-grid">
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Hero-посты</div><div class="insta-text">Крупный план глаз с зелёным лайнером. Переход: взгляд девушки → логотип Alien. Минимум текста поверх. Обложка серии и standalone пост одновременно.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Карточки-данные</div><div class="insta-text">Цифры на тёмном — зелёным. Дизайн как "сканирование": линии, карта гео, точки. Alien-подпись. Контент для сохранения и распространения.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#5A5B5F;">Атмосфера конфы</div><div class="insta-text">Команда на стенде — образ A или B, зелёный акцент. Не "happy conference photo" — момент: переговоры, взгляд, деталь. Фиолетовая тонировка как фирменная подпись.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Сетка-правило</div><div class="insta-text">Три колонки: лицо / данные / атмосфера. Ни один ряд не повторяет тип. Зелёный — единственный цвет во всей ленте. Фиолетовый — раз в 6 постов.</div></div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-title">Копирайт системы</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Same eyes. Different galaxy.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> We see traffic others miss.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> 20+ geos. One vision.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Approval rate 65%. Not luck. Precision.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> You don't find the offer. The offer finds you.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный концепт для конференций</span></div>
+    <div class="conf-grid">
+      <div class="conf-card"><div class="conf-name">AWE Budapest</div><div class="conf-city">Июль 2026</div><span class="conf-badge green">запуск концепта</span></div>
+      <div class="conf-card"><div class="conf-name">AWE Bangkok</div><div class="conf-city">Декабрь 2026</div><span class="conf-badge green">K-код максимум</span></div>
+      <div class="conf-card"><div class="conf-name">iGB Affiliate</div><div class="conf-city">Барселона</div><span class="conf-badge neutral">зеркала · взгляд</span></div>
+      <div class="conf-card"><div class="conf-name">ICE London</div><div class="conf-city">Лондон</div><span class="conf-badge neutral">зеркала · взгляд</span></div>
+      <div class="conf-card"><div class="conf-name">SIGMA</div><div class="conf-city">Европа</div><span class="conf-badge neutral">зеркала · взгляд</span></div>
+      <div class="conf-card"><div class="conf-name">Conversion Conf</div><div class="conf-city">BCN · Варшава</div><span class="conf-badge neutral">данные по гео</span></div>
+      <div class="conf-card"><div class="conf-name">GGate Summit</div><div class="conf-city">Тбилиси</div><span class="conf-badge purple">фиолет · мистика</span></div>
+      <div class="conf-card"><div class="conf-name">AffHub</div><div class="conf-city">Варшава</div><span class="conf-badge neutral">данные по гео</span></div>
+    </div>
+    <div class="g2">
+      <div class="card green"><div class="card-label green">Стенд — константы</div><div class="card-text">Зеркала с зелёной подсветкой снизу — человек видит себя глазами Alien. Экран: "Alien scan" живая анимация. Тёмный фон #18191B. Alien крупно без объяснений. Одна цифра: текущий топ-показатель гео.</div></div>
+      <div class="card purple"><div class="card-label purple">Адаптация по городу</div><div class="card-text">Бангкок: усиленный K-акцент, нефрит в декоре стенда. Тбилиси: максимум фиолетового, мистическая атмосфера. Барселона: тёмный стенд контрастирует с дневным залом. Лондон: строже, холоднее.</div></div>
+      <div class="card full green"><div class="card-label green">Серия "Same eyes. [Город]."</div><div class="card-text">Единый визуальный шаблон: взгляд + город + данные по этому гео. "Same eyes. Budapest." → "Same eyes. Bangkok." → "Same eyes. London." Узнаётся мгновенно. Накапливается как серия. К концу года — полный визуальный архив присутствия NL по всем ключевым рынкам.</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>NutraLeads — Концепт 04: Dark Affiliate</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',sans-serif;background:#18191B;color:#FFFFFF;width:1440px}
+  .page-header{width:1440px;padding:64px 80px 48px;border-bottom:1px solid #2A2B2E;display:flex;flex-direction:column;gap:12px}
+  .brand-badge{display:inline-flex;align-items:center;gap:8px;background:#1E1F22;border:1px solid #2A2B2E;border-radius:100px;padding:6px 14px;width:fit-content}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:#a855f7}
+  .brand-badge-text{font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#a855f7}
+  .page-title{font-size:48px;font-weight:600;color:#FFFFFF;line-height:1.1}
+  .page-title span{color:#5A00BF}
+  .page-tagline{font-size:16px;color:#8A8B8F;line-height:1.6;max-width:680px}
+  .palette-bar{width:1440px;padding:24px 80px;background:#1E1F22;border-bottom:1px solid #2A2B2E;display:flex;align-items:center;gap:32px}
+  .palette-label{font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .palette-item{display:flex;align-items:center;gap:10px}
+  .swatch{width:20px;height:20px;border-radius:50%}
+  .swatch-hex{font-size:12px;font-family:'Courier New',monospace;color:#8A8B8F}
+  .swatch-role{font-size:12px;color:#5A5B5F}
+  .palette-sep{width:1px;height:20px;background:#2A2B2E}
+  .main{padding:64px 80px;display:flex;flex-direction:column;gap:48px}
+  .section{display:flex;flex-direction:column;gap:20px}
+  .section-header{display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid #2A2B2E}
+  .section-dot{width:6px;height:6px;border-radius:50%;background:#a855f7}
+  .section-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#a855f7}
+  .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .meta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:10px}
+  .meta-icon{font-size:20px;line-height:1}
+  .meta-title{font-size:14px;font-weight:600;color:#FFFFFF;line-height:1.4}
+  .meta-title em{font-style:normal;color:#a855f7}
+  .meta-body{font-size:13px;color:#8A8B8F;line-height:1.65}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  .full{grid-column:1/-1}
+  .card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+  .card.green{border-color:rgba(0,255,102,0.25);background:rgba(0,255,102,0.04)}
+  .card.purple{border-color:rgba(90,0,191,0.35);background:rgba(90,0,191,0.06)}
+  .card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#5A5B5F}
+  .card-label.green{color:#00cc55}
+  .card-label.purple{color:#a855f7}
+  .card-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+  .card-title{font-size:15px;font-weight:600;color:#FFFFFF;margin-bottom:2px}
+  .girls-note{background:#1E1F22;border-left:3px solid #5A00BF;border-radius:0 8px 8px 0;padding:14px 18px;font-size:13px;color:#8A8B8F;font-style:italic;line-height:1.6}
+  .diff-block{background:rgba(90,0,191,0.05);border:1px solid rgba(90,0,191,0.2);border-radius:12px;padding:20px 24px}
+  .diff-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#a855f7;margin-bottom:12px}
+  .diff-item{font-size:13px;color:#C8C9CC;line-height:1.6;padding:4px 0;display:flex;gap:8px}
+  .diff-arrow{color:#5A00BF;flex-shrink:0;font-weight:600}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid #2A2B2E;color:#8A8B8F;background:#1E1F22}
+  .conf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .conf-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+  .conf-name{font-size:13px;font-weight:500;color:#FFFFFF;line-height:1.3}
+  .conf-city{font-size:11px;color:#5A5B5F}
+  .conf-badge{display:inline-block;margin-top:6px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:100px;width:fit-content}
+  .conf-badge.green{background:rgba(0,255,102,0.12);color:#00cc55}
+  .conf-badge.purple{background:rgba(90,0,191,0.15);color:#a855f7}
+  .conf-badge.neutral{background:#252628;color:#8A8B8F;border:1px solid #2A2B2E}
+  .copy-block{background:rgba(90,0,191,0.05);border:1px solid rgba(90,0,191,0.2);border-radius:12px;padding:24px}
+  .copy-title{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#a855f7;margin-bottom:14px}
+  .copy-line{font-size:14px;color:#FFFFFF;line-height:1.7;padding:6px 0;border-bottom:1px solid rgba(90,0,191,0.1);display:flex;gap:10px}
+  .copy-line:last-child{border-bottom:none}
+  .copy-dash{color:#5A00BF;flex-shrink:0}
+  .insta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .insta-card{background:#1E1F22;border:1px solid #2A2B2E;border-radius:12px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+  .insta-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+  .insta-text{font-size:13px;color:#C8C9CC;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="page-header">
+  <div class="brand-badge"><div class="brand-dot"></div><span class="brand-badge-text">Концепт 04 · Affiliate Power · Расширенная версия</span></div>
+  <div class="page-title">Dark Affiliate —<br><span>мы уже выиграли</span></div>
+  <div class="page-tagline">NutraLeads не объясняет себя — цифры говорят сами. Холодная уверенность, тёмный люкс, минимум слов. Люди в кадре не позируют — они в деле. Alien как молчаливый владелец всего этого.</div>
+</div>
+<div class="palette-bar">
+  <span class="palette-label">Палитра</span>
+  <div class="palette-item"><div class="swatch" style="background:#18191B;border:1px solid #444;"></div><span class="swatch-hex">#18191B</span><span class="swatch-role">доминирует · база</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#5A00BF;"></div><span class="swatch-hex">#5A00BF</span><span class="swatch-role">глубина · тень за объектами</span></div>
+  <div class="palette-sep"></div>
+  <div class="palette-item"><div class="swatch" style="background:#00FF66;"></div><span class="swatch-hex">#00FF66</span><span class="swatch-role">только на цифрах и данных</span></div>
+</div>
+<div class="main">
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Центральная метафора бренда</span></div>
+    <div class="meta-grid">
+      <div class="meta-card"><div class="meta-icon">◎</div><div class="meta-title"><em>Цифры</em> — главный визуальный элемент</div><div class="meta-body">$20M, 400K, 65% — это не инфографика в слайде, это эстетика. Они висят поверх реального кадра как данные сквозь реальность. Зелёным, крупно, без украшений.</div></div>
+      <div class="meta-card"><div class="meta-icon">⟡</div><div class="meta-title">NutraLeads не продаёт — <em>констатирует</em></div><div class="meta-body">Холодная уверенность человека, который уже выиграл и просто сообщает факты. Тональность: без восклицательных знаков, без призывов. Просто данные. Просто результат.</div></div>
+      <div class="meta-card"><div class="meta-icon">▸</div><div class="meta-title">Alien как <em>молчаливый владелец</em></div><div class="meta-body">Он не объясняет, не рекламирует — он просто есть. Подпись на каждом материале, не hero. Так же, как владелец не стоит у кассы, но всё держит.</div></div>
+      <div class="meta-card"><div class="meta-icon">✦</div><div class="meta-title"><em>Фиолетовый</em> — глубина, не акцент</div><div class="meta-body">Не как цвет бренда, а как свечение за объектами, в тенях, на периферии кадра. Создаёт ощущение: за видимым миром есть ещё что-то.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный язык</span></div>
+    <div class="g2">
+      <div class="card purple"><div class="card-label purple">Цвет и свет</div><div class="card-text">Тёмный фон #18191B — всегда. Фиолетовый #5A00BF — только как тень, свечение за объектами, периферия кадра. Зелёный #00FF66 — исключительно на цифрах и данных. Никогда — как декор или фон.</div></div>
+      <div class="card"><div class="card-label">Кадрирование</div><div class="card-text">Съёмка без постановки: движение, переговоры, выход. Референс — аэропорт, уверенность без объяснений. Люди не смотрят в камеру специально. BTS-стиль с профессиональным светом.</div></div>
+      <div class="card"><div class="card-label">Цифры в кадре</div><div class="card-text">Цифры поверх реального кадра — как данные, проецируемые на реальность. Зелёным, крупно, без украшений. Не инфографика — типографика. "$20M" на кадре стенда. "65%" на кадре команды.</div></div>
+      <div class="card"><div class="card-label">Alien в кадре</div><div class="card-text">Водяной знак или лаконичная подпись. Никогда не центр кадра. Его присутствие — как подпись владельца на документе: она есть, но не претендует на внимание.</div></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Аффилейт-девочки — носители концепта</span></div>
+    <div class="girls-note">Количество в кадре — любое. Важна атмосфера, а не состав. Одна девушка в движении = так же мощно, как группа на стенде. Ноль постановки.</div>
+    <div class="g3">
+      <div class="card"><div class="card-title">Одна</div><div class="card-text">Тёмное пальто, кожаная куртка или строгий пиджак. Движение: выход, переход, взгляд мимо камеры. Один зелёный акцент. Не объясняет бренд — она и есть бренд. Цифра поверх кадра.</div></div>
+      <div class="card"><div class="card-title">Двое и больше</div><div class="card-text">Деловая атмосфера без натянутого веселья. Асимметричный кадр: кто-то в фокусе, кто-то нет. Разные взгляды — один в камеру, другой нет. Цифра или Alien-подпись поверх общего кадра.</div></div>
+      <div class="card"><div class="card-title">Группа на конфе</div><div class="card-text">Команда NL — не тимфото, а момент в деле: разговор, движение, смех без постановки. BTS-стиль. Зелёный акцент у каждой — единственный признак принадлежности. Цифра года поверх.</div></div>
+    </div>
+    <div class="diff-block">
+      <div class="diff-title">Что важно про состав</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Любое количество — образ не разрушается, атмосфера держится</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Постановочные кадры допустимы, но выглядят как "случайно пойманные"</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Никакой улыбки "для камеры" — только настоящие моменты или нейтральное выражение</div>
+      <div class="diff-item"><span class="diff-arrow">↳</span> Цифра поверх кадра — обязательна хотя бы в каждом третьем посте серии</div>
+    </div>
+    <div class="tags"><span class="tag">тёмный люкс</span><span class="tag">движение</span><span class="tag">без постановки</span><span class="tag">взгляд прямо</span><span class="tag">цифры как визуал</span><span class="tag">BTS-стиль</span></div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Instagram — визуальный концепт</span></div>
+    <div class="insta-grid">
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Hero-посты</div><div class="insta-text">Тёмный кадр, цифра зелёным поверх. Человек или группа без улыбок, в движении. Минимальный текст — максимум факта. Кадр говорит сам.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#00cc55;">Цифровые карточки</div><div class="insta-text">Чёрный фон. Одна цифра очень крупно зелёным. Контекст мелко под ней. Alien-подпись. Главный контент для сохранения и репоста по индустрии.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#5A5B5F;">BTS-контент</div><div class="insta-text">Стенд собирается, переговоры у стенда, команда на площадке конфы. Без фильтров и постановки. Геотег = локация конфы. Фиолетовый свет как фирменная подпись.</div></div>
+      <div class="insta-card"><div class="insta-label" style="color:#a855f7;">Сетка-правило</div><div class="insta-text">Только тёмные кадры. Зелёный появляется только на цифрах. Фиолетовый — как глубина в тени каждого кадра. Ни одного светлого поста в ленте.</div></div>
+    </div>
+    <div class="copy-block">
+      <div class="copy-title">Копирайт системы</div>
+      <div class="copy-line"><span class="copy-dash">—</span> We don't attend conferences. We run them.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> $20M paid. Still counting.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> Find us at [конфа]. If you qualify.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> 400K leads per month. One affiliate. Think about it.</div>
+      <div class="copy-line"><span class="copy-dash">—</span> 65% approval rate. Not a promise. A fact.</div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="section-header"><div class="section-dot"></div><span class="section-title">Визуальный концепт для конференций</span></div>
+    <div class="conf-grid">
+      <div class="conf-card"><div class="conf-name">AWE Budapest</div><div class="conf-city">Июль 2026</div><span class="conf-badge purple">главная цифра года</span></div>
+      <div class="conf-card"><div class="conf-name">AWE Bangkok</div><div class="conf-city">Декабрь 2026</div><span class="conf-badge purple">итоги года</span></div>
+      <div class="conf-card"><div class="conf-name">iGB Affiliate</div><div class="conf-city">Барселона</div><span class="conf-badge neutral">тёмный стенд</span></div>
+      <div class="conf-card"><div class="conf-name">ICE London</div><div class="conf-city">Лондон</div><span class="conf-badge neutral">тёмный стенд</span></div>
+      <div class="conf-card"><div class="conf-name">SIGMA</div><div class="conf-city">Европа</div><span class="conf-badge neutral">тёмный стенд</span></div>
+      <div class="conf-card"><div class="conf-name">Conversion Conf</div><div class="conf-city">BCN · Варшава</div><span class="conf-badge neutral">BTS-контент</span></div>
+      <div class="conf-card"><div class="conf-name">GGate Summit</div><div class="conf-city">Тбилиси</div><span class="conf-badge purple">ночная атмосфера</span></div>
+      <div class="conf-card"><div class="conf-name">AffHub</div><div class="conf-city">Варшава</div><span class="conf-badge neutral">BTS-контент</span></div>
+    </div>
+    <div class="g2">
+      <div class="card purple"><div class="card-label purple">Стенд — константы</div><div class="card-text">Тёмный фон #18191B. Одна цифра очень крупно зелёным — текущий главный показатель. Никаких улыбающихся баннеров. Alien лаконично. Фиолетовое свечение снизу или сзади объектов.</div></div>
+      <div class="card"><div class="card-label">Адаптация по городу</div><div class="card-text">Цифра на стенде меняется: Budapest — цифра запуска года, Bangkok — итоговая. Лондон/Барселона — холоднее, строже. Тбилиси — ночная атмосфера, макс. фиолетового. Формат один — данные разные.</div></div>
+      <div class="card full purple"><div class="card-label purple">Серия "$[цифра]. [Город]. [Год]."</div><div class="card-text">Каждая конфа добавляет новую цифру к общей истории роста NutraLeads. Budapest: "$20M paid." → Bangkok: "$25M paid." Серия работает как живой трекер прогресса бренда через все ключевые мероприятия индустрии.</div></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
